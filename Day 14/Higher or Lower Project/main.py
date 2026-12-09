@@ -56,5 +56,5 @@ while not game_over:
             a_description = b_description
             a_country = b_country
     else:
-        print("That's wrong! oops. Game over. (Hit the refresh button to start again)q")
+        print("That's wrong! oops. Game over. (Hit the refresh button to start again)")
         game_over = True
