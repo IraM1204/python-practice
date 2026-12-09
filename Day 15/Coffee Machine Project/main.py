@@ -82,21 +82,25 @@ while not game_over:
         coffee_espresso = espresso_ingredients["coffee"]
         cost_of_espresso = extracted_item1["cost"]
         if total_money == cost_of_espresso or total_money > cost_of_espresso:
-            resources["money"] += cost_of_espresso
-            water_total -= water_espresso
-            coffee_total -= coffee_espresso
-            resources["water"] = water_total
-            resources["coffee"] = coffee_total
-            change = total_money - cost_of_espresso
-            print("Here is your espresso!")
-            print(f"Here is your change! ${change}")
-            coffee_choice = input("What would you like to have? Espresso/Latte/Cappuccino: ").lower()
-            if coffee_choice == "report":
-                print(f"Water in the machine = {resources["water"]}ml")
-                print(f"Milk in the machine = {resources["milk"]}ml")
-                print(f"Coffee in the machine = {resources["coffee"]}g")
-                print(f"Money in the machine = ${resources["money"]}")
-            elif coffee_choice == "off":
+            if resources["water"] >= water_espresso and resources["coffee"] >= coffee_espresso:
+                resources["money"] += cost_of_espresso
+                water_total -= water_espresso
+                coffee_total -= coffee_espresso
+                resources["water"] = water_total
+                resources["coffee"] = coffee_total
+                change = total_money - cost_of_espresso
+                print("Here is your espresso!")
+                print(f"Here is your change! ${change}")
+                coffee_choice = input("What would you like to have? Espresso/Latte/Cappuccino: ").lower()
+                if coffee_choice == "report":
+                    print(f"Water in the machine = {resources["water"]}ml")
+                    print(f"Milk in the machine = {resources["milk"]}ml")
+                    print(f"Coffee in the machine = {resources["coffee"]}g")
+                    print(f"Money in the machine = ${resources["money"]}")
+                elif coffee_choice == "off":
+                    game_over = True
+            else:
+                print("Not enough resources.")
                 game_over = True
         else:
             print("Not enough money entered. Money refunded.")
@@ -111,23 +115,27 @@ while not game_over:
         coffee_latte = latte_ingredients["coffee"]
         cost_of_latte = extracted_item2["cost"]
         if total_money == cost_of_latte or total_money > cost_of_latte:
-            resources["money"] += cost_of_latte
-            water_total -= water_latte
-            coffee_total -= coffee_latte
-            milk_total -= milk_latte
-            resources["water"] = water_total
-            resources["coffee"] = coffee_total
-            resources["milk"] = milk_total
-            change = total_money - cost_of_latte
-            print("Here is your latte!")
-            print(f"Here is your change! ${change}")
-            coffee_choice = input("What would you like to have? Espresso/Latte/Cappuccino: ").lower()
-            if coffee_choice == "report":
-                print(f"Water in the machine = {resources["water"]}ml")
-                print(f"Milk in the machine = {resources["milk"]}ml")
-                print(f"Coffee in the machine = {resources["coffee"]}g")
-                print(f"Money in the machine = ${resources["money"]}")
-            elif coffee_choice == "off":
+            if resources["milk"] >= milk_latte and resources["coffee"] >= coffee_latte and resources["water"] >= water_latte:
+                resources["money"] += cost_of_latte
+                water_total -= water_latte
+                coffee_total -= coffee_latte
+                milk_total -= milk_latte
+                resources["water"] = water_total
+                resources["coffee"] = coffee_total
+                resources["milk"] = milk_total
+                change = total_money - cost_of_latte
+                print("Here is your latte!")
+                print(f"Here is your change! ${change}")
+                coffee_choice = input("What would you like to have? Espresso/Latte/Cappuccino: ").lower()
+                if coffee_choice == "report":
+                    print(f"Water in the machine = {resources["water"]}ml")
+                    print(f"Milk in the machine = {resources["milk"]}ml")
+                    print(f"Coffee in the machine = {resources["coffee"]}g")
+                    print(f"Money in the machine = ${resources["money"]}")
+                elif coffee_choice == "off":
+                    game_over = True
+            else:
+                print("Not enough resources.")
                 game_over = True
         else:
             print("Not enough money entered. Money refunded.")
@@ -142,23 +150,27 @@ while not game_over:
         coffee_cappuccino = cappuccino_ingredients["coffee"]
         cost_of_cappuccino = extracted_item3["cost"]
         if total_money == cost_of_cappuccino or total_money > cost_of_cappuccino:
-            resources["money"] += cost_of_cappuccino
-            water_total -= water_cappuccino
-            milk_total -= milk_cappuccino
-            coffee_total -= coffee_cappuccino
-            resources["water"] = water_total
-            resources["coffee"] = coffee_total
-            resources["milk"] = milk_total
-            change = total_money - cost_of_cappuccino
-            print("Here is your cappuccino!")
-            print(f"Here is your change! ${change}")
-            coffee_choice = input("What would you like to have? Espresso/Latte/Cappuccino: ").lower()
-            if coffee_choice == "report":
-                print(f"Water in the machine = {resources["water"]}ml")
-                print(f"Milk in the machine = {resources["milk"]}ml")
-                print(f"Coffee in the machine = {resources["coffee"]}g")
-                print(f"Money in the machine = ${resources["money"]}")
-            elif coffee_choice == "off":
+            if resources["water"] >= water_cappuccino and resources["milk"] >= milk_cappuccino and resources["coffee"] >= coffee_cappuccino:
+                resources["money"] += cost_of_cappuccino
+                water_total -= water_cappuccino
+                milk_total -= milk_cappuccino
+                coffee_total -= coffee_cappuccino
+                resources["water"] = water_total
+                resources["coffee"] = coffee_total
+                resources["milk"] = milk_total
+                change = total_money - cost_of_cappuccino
+                print("Here is your cappuccino!")
+                print(f"Here is your change! ${change}")
+                coffee_choice = input("What would you like to have? Espresso/Latte/Cappuccino: ").lower()
+                if coffee_choice == "report":
+                    print(f"Water in the machine = {resources["water"]}ml")
+                    print(f"Milk in the machine = {resources["milk"]}ml")
+                    print(f"Coffee in the machine = {resources["coffee"]}g")
+                    print(f"Money in the machine = ${resources["money"]}")
+                elif coffee_choice == "off":
+                    game_over = True
+            else:
+                print("Not enough resources")
                 game_over = True
         else:
             print("Not enough money entered. Money refunded.")
