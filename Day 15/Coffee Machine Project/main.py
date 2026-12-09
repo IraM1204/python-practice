@@ -30,9 +30,9 @@ MENU = {
     }
 
 resources = {
-    "water": 300,
-    "milk": 200,
-    "coffee": 100,
+    "water": 3000,
+    "milk": 2000,
+    "coffee": 1000,
     "money": 0,
 }
 
@@ -96,6 +96,8 @@ while not game_over:
                 print(f"Milk in the machine = {resources["milk"]}ml")
                 print(f"Coffee in the machine = {resources["coffee"]}g")
                 print(f"Money in the machine = ${resources["money"]}")
+            elif coffee_choice == "off":
+                game_over = True
         else:
             print("Not enough money entered. Money refunded.")
             game_over = True
@@ -125,6 +127,8 @@ while not game_over:
                 print(f"Milk in the machine = {resources["milk"]}ml")
                 print(f"Coffee in the machine = {resources["coffee"]}g")
                 print(f"Money in the machine = ${resources["money"]}")
+            elif coffee_choice == "off":
+                game_over = True
         else:
             print("Not enough money entered. Money refunded.")
             game_over = True
@@ -154,6 +158,8 @@ while not game_over:
                 print(f"Milk in the machine = {resources["milk"]}ml")
                 print(f"Coffee in the machine = {resources["coffee"]}g")
                 print(f"Money in the machine = ${resources["money"]}")
+            elif coffee_choice == "off":
+                game_over = True
         else:
             print("Not enough money entered. Money refunded.")
             game_over = True
@@ -163,3 +169,6 @@ while not game_over:
         print(f"Milk in the machine = {resources["milk"]}ml")
         print(f"Coffee in the machine = {resources["coffee"]}g")
         print(f"Money in the machine = ${resources["money"]}")
+
+    elif coffee_choice == "off":
+        game_over = True
